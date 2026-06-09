@@ -1,0 +1,6 @@
+Options -Indexes
+
+# Block script execution in upload directories (Apache 2.4+)
+<FilesMatch "\.(php|phtml|php3|php4|php5|phps|cgi|pl|asp|aspx|jsp)$">
+    Require all denied
+</FilesMatch>

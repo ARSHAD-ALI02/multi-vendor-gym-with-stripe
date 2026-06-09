@@ -1,0 +1,70 @@
+<!--
+  Stripe Checkout (hosted) — paste into your membership checkout page.
+  Requirements:
+  1. Member must be logged in before showing this form.
+  2. Set membership_plan_id to the plan being purchased (from your PHP loop).
+  3. Fix fetch URL if this page is not under gym_project/member/ (examples below).
+
+  Optional: load Stripe.js if you later use Payment Element; for redirect Checkout, only fetch is needed.
+
+  PASTE YOUR PUBLISHABLE KEY only if you add client-side Stripe APIs (not required for redirect flow).
+  pk_test_...  →  only in JavaScript if needed; never put sk_test_ in the browser.
+-->
+<form id="stripeMembershipCheckout" class="d-grid gap-2">
+  <input type="hidden" name="membership_plan_id" id="membership_plan_id" value="">
+  <button type="submit" class="btn btn-primary" id="stripePayBtn">
+    Pay securely with Stripe
+  </button>
+</form>
+<noscript>Enable JavaScript to complete payment with Stripe.</noscript>
+
+<script>
+(function () {
+  var form = document.getElementById('stripeMembershipCheckout');
+  var btn = document.getElementById('stripePayBtn');
+  if (!form || !btn) return;
+
+  // If this snippet lives in member/checkout.php, use:
+  //   var endpoint = '../payments/create_checkout_session.php';
+  // If it lives at gym_project root, use:
+  //   var endpoint = 'payments/create_checkout_session.php';
+  var endpoint = '../payments/create_checkout_session.php';
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    var planInput = document.getElementById('membership_plan_id');
+    if (!planInput || !planInput.value) {
+      alert('Select a membership plan first.');
+      return;
+    }
+
+    btn.disabled = true;
+    var originalText = btn.textContent;
+    btn.textContent = 'Redirecting to Stripe…';
+
+    try {
+      var fd = new FormData(form);
+      var res = await fetch(endpoint, {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin',
+        headers: { 'Accept': 'application/json' }
+      });
+      var data = await res.json().catch(function () { return {}; });
+
+      if (!res.ok) {
+        throw new Error(data.error || ('HTTP ' + res.status));
+      }
+      if (data.url) {
+        window.location.href = data.url;
+        return;
+      }
+      throw new Error(data.error || 'No checkout URL returned.');
+    } catch (err) {
+      alert(err.message || 'Could not start checkout.');
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  });
+})();
+</script>

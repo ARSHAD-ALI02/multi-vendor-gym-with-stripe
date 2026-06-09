@@ -1,0 +1,8 @@
+Place static frontend files here (multi-vendor public site):
+
+  fitness.webp or favicon.ico  — browser tab icon (optional)
+  heroImage.png or hero.jpg / hero.webp — home hero (index.php)
+  about.jpg or about.png — about page + gym card fallback (index, gym_profile)
+  image1.jpg, image2.jpg, image3.jpg — services grid (services.php)
+
+Legacy: same filenames in gym_project root still work if missing from this folder.

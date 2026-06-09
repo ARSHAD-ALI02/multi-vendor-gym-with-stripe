@@ -1,0 +1,22 @@
+<?php
+/**
+ * Local configuration — copy this file to config.local.php and fill in your values.
+ * config.local.php is gitignored and must never be committed.
+ *
+ * @return array<string, string>
+ */
+return [
+    // Database (MySQL / MariaDB)
+    'db_host' => 'localhost',
+    'db_name' => 'multi_vendor_gym',
+    'db_user' => 'root',
+    'db_pass' => '',
+    'db_charset' => 'utf8mb4',
+
+    // Stripe (Dashboard → Developers → API keys)
+    'stripe_secret_key' => 'sk_test_your_secret_key_here',
+    'stripe_webhook_secret' => 'whsec_your_webhook_signing_secret_here',
+
+    // local | production
+    'app_env' => 'local',
+];

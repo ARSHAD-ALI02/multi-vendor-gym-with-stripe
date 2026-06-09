@@ -1,0 +1,487 @@
+/* Admin & vendor panels — matches public site (dark + mint accent) */
+
+body.panel-app {
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    font-family: var(--font-body);
+    /* Bootstrap 5 tables/forms read these — without them, tbody text stays dark on dark bg */
+    --bs-body-color: rgba(255, 255, 255, 0.92);
+    --bs-body-bg: var(--bg-color);
+    --bs-secondary-color: rgba(255, 255, 255, 0.58);
+    --bs-secondary-bg: #141414;
+    --bs-emphasis-color: #fff;
+    --bs-border-color: rgba(69, 255, 202, 0.15);
+    --bs-table-color: rgba(255, 255, 255, 0.94);
+    --bs-table-bg: transparent;
+    --bs-table-border-color: rgba(69, 255, 202, 0.12);
+    --bs-table-striped-color: rgba(255, 255, 255, 0.94);
+    --bs-table-striped-bg: rgba(255, 255, 255, 0.04);
+    --bs-table-hover-color: #fff;
+    --bs-table-hover-bg: rgba(69, 255, 202, 0.08);
+    --bs-table-active-bg: rgba(69, 255, 202, 0.12);
+}
+
+body.panel-app .navbar {
+    background: rgba(0, 0, 0, 0.88) !important;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(69, 255, 202, 0.12);
+    padding: 0.75rem 0;
+}
+
+body.panel-app .navbar-brand {
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+    color: var(--text-color) !important;
+}
+
+body.panel-app .nav-link {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+body.panel-app .nav-link:hover {
+    color: var(--main-color) !important;
+}
+
+body.panel-app .card {
+    background: var(--card-bg);
+    border: 1px solid rgba(69, 255, 202, 0.12);
+    color: var(--text-color);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.panel-app .card-header {
+    background: rgba(69, 255, 202, 0.07);
+    border-bottom: 1px solid rgba(69, 255, 202, 0.15);
+    color: var(--main-color);
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+}
+
+body.panel-app .text-muted {
+    color: rgba(255, 255, 255, 0.5) !important;
+}
+
+body.panel-app .fs-3,
+body.panel-app .fs-4 {
+    color: var(--text-color);
+    font-family: var(--font-display);
+    letter-spacing: 1px;
+}
+
+body.panel-app .border-success,
+body.panel-app .border-warning {
+    border-color: rgba(69, 255, 202, 0.35) !important;
+}
+
+body.panel-app .text-success {
+    color: var(--main-color) !important;
+}
+
+body.panel-app .text-warning {
+    color: #c9f55c !important;
+}
+
+body.panel-app .table {
+    color: rgba(255, 255, 255, 0.94) !important;
+    --bs-table-bg: transparent;
+    --bs-table-color: rgba(255, 255, 255, 0.94);
+}
+
+body.panel-app .table > :not(caption) > * > * {
+    color: rgba(255, 255, 255, 0.92);
+    box-shadow: none;
+}
+
+body.panel-app .table thead th {
+    color: var(--main-color) !important;
+    border-color: rgba(69, 255, 202, 0.2);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    background: rgba(0, 0, 0, 0.55) !important;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+}
+
+body.panel-app .table td {
+    border-color: rgba(255, 255, 255, 0.08);
+    vertical-align: middle;
+    color: rgba(255, 255, 255, 0.92) !important;
+    font-weight: 500;
+}
+
+body.panel-app .table tbody tr:nth-child(even) td {
+    background-color: rgba(255, 255, 255, 0.035);
+}
+
+body.panel-app .table tbody tr:hover td {
+    background-color: rgba(69, 255, 202, 0.06) !important;
+}
+
+/* .table-light on thead was forcing dark header text in some builds */
+body.panel-app .table thead.table-light th {
+    --bs-table-bg: transparent;
+    --bs-table-color: var(--main-color);
+    background: rgba(69, 255, 202, 0.08) !important;
+    color: var(--main-color) !important;
+}
+
+/* Member / data tables */
+body.panel-app .panel-members-table .col-paid {
+    font-family: var(--font-body);
+    font-weight: 600;
+    color: var(--main-color) !important;
+    font-variant-numeric: tabular-nums;
+}
+
+body.panel-app .panel-members-table .col-email {
+    color: rgba(255, 255, 255, 0.88) !important;
+    font-size: 0.9rem;
+}
+
+body.panel-app .panel-members-table .col-period {
+    color: rgba(255, 255, 255, 0.72) !important;
+    font-size: 0.85rem;
+}
+
+body.panel-app .member-avatar-thumb {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 2px solid rgba(69, 255, 202, 0.45);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4);
+}
+
+body.panel-app .member-avatar-placeholder {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px dashed rgba(69, 255, 202, 0.35);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(69, 255, 202, 0.45);
+    font-size: 1.1rem;
+    background: rgba(69, 255, 202, 0.06);
+}
+
+body.panel-app .badge-status-active {
+    background: rgba(69, 255, 202, 0.2) !important;
+    color: var(--main-color) !important;
+    border: 1px solid rgba(69, 255, 202, 0.45);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.68rem;
+    padding: 0.4em 0.75em;
+}
+
+body.panel-app .badge-status-other {
+    background: rgba(255, 255, 255, 0.1) !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-size: 0.68rem;
+    padding: 0.4em 0.75em;
+}
+
+body.panel-app .panel-members-card .table-responsive {
+    border-top: 1px solid rgba(69, 255, 202, 0.1);
+}
+
+body.panel-app .panel-members-card .card-header {
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+}
+
+body.panel-app .form-control,
+body.panel-app .form-select {
+    background: #0a0a0a;
+    border: 1px solid rgba(69, 255, 202, 0.22);
+    color: var(--text-color);
+}
+
+body.panel-app .form-control::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+}
+
+body.panel-app .form-control:focus,
+body.panel-app .form-select:focus {
+    border-color: var(--main-color);
+    box-shadow: 0 0 0 0.2rem var(--main-glow);
+    background: #0a0a0a;
+    color: var(--text-color);
+}
+
+/* File inputs: browser default button is often white-on-white on dark panels */
+body.panel-app .form-control[type="file"] {
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.5;
+}
+
+body.panel-app .form-control[type="file"]::file-selector-button {
+    margin-right: 0.85rem;
+    padding: 0.4rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--main-color);
+    background: rgba(69, 255, 202, 0.12);
+    border: 1px solid rgba(69, 255, 202, 0.45);
+    border-radius: 0.375rem;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+body.panel-app .form-control[type="file"]:hover::file-selector-button {
+    background: rgba(69, 255, 202, 0.2);
+    border-color: var(--main-color);
+}
+
+body.panel-app .form-control[type="file"]:focus::file-selector-button {
+    box-shadow: 0 0 0 0.15rem var(--main-glow);
+}
+
+body.panel-app .form-control-sm[type="file"]::file-selector-button {
+    padding: 0.28rem 0.75rem;
+    font-size: 0.72rem;
+}
+
+body.panel-app .form-control[type="file"]::-webkit-file-upload-button {
+    margin-right: 0.85rem;
+    padding: 0.4rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--main-color);
+    background: rgba(69, 255, 202, 0.12);
+    border: 1px solid rgba(69, 255, 202, 0.45);
+    border-radius: 0.375rem;
+    cursor: pointer;
+}
+
+body.panel-app .form-control-sm[type="file"]::-webkit-file-upload-button {
+    padding: 0.28rem 0.75rem;
+    font-size: 0.72rem;
+}
+
+body.panel-app .form-label {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.85rem;
+}
+
+body.panel-app .btn-primary {
+    background: var(--main-color);
+    border-color: var(--main-color);
+    color: #000;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+body.panel-app .btn-primary:hover {
+    background: #6dffcf;
+    border-color: #6dffcf;
+    color: #000;
+    box-shadow: 0 0 24px var(--main-glow);
+}
+
+body.panel-app .btn-outline-danger {
+    border-color: #ff6b6b;
+    color: #ff8a8a;
+}
+
+body.panel-app .btn-outline-danger:hover {
+    background: #ff6b6b;
+    color: #000;
+}
+
+body.panel-app .btn-outline-warning {
+    border-color: #e8d35a;
+    color: #e8d35a;
+}
+
+body.panel-app .btn-outline-warning:hover {
+    background: #e8d35a;
+    color: #000;
+}
+
+body.panel-app .btn-success {
+    background: var(--main-color);
+    border-color: var(--main-color);
+    color: #000;
+    font-weight: 700;
+}
+
+body.panel-app .btn-success:hover {
+    box-shadow: 0 0 20px var(--main-glow);
+    color: #000;
+}
+
+body.panel-app .alert-info {
+    background: rgba(69, 255, 202, 0.1);
+    border: 1px solid rgba(69, 255, 202, 0.28);
+    color: var(--text-color);
+}
+
+body.panel-app .alert-danger {
+    background: rgba(220, 53, 69, 0.12);
+    border: 1px solid rgba(220, 53, 69, 0.35);
+    color: #ffb3b8;
+}
+
+body.panel-app h1,
+body.panel-app .h3,
+body.panel-app .h4 {
+    font-family: var(--font-display);
+    letter-spacing: 2px;
+}
+
+body.panel-app .navbar-toggler {
+    border-color: var(--main-color) !important;
+}
+
+body.panel-app .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%2345ffca' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+body.panel-app a:not(.btn):not(.nav-link):not(.navbar-brand) {
+    color: var(--main-color);
+}
+
+body.panel-app a:not(.btn):not(.nav-link):not(.navbar-brand):hover {
+    color: #7dffcf;
+}
+
+body.panel-app .badge.bg-secondary {
+    background: rgba(69, 255, 202, 0.2) !important;
+    color: var(--main-color);
+    border: 1px solid rgba(69, 255, 202, 0.25);
+}
+
+body.panel-app .navbar .btn-outline-main.btn-sm {
+    padding: 0.35rem 0.85rem !important;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+}
+
+body.panel-app .navbar .btn-outline-main.btn-sm:hover {
+    color: #000 !important;
+}
+
+/* Super Admin — trainer roster cards */
+.trainer-form-card .card-header,
+.plan-form-card .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.trainer-roster-card {
+    background: linear-gradient(145deg, var(--card-bg) 0%, #0d0d0d 100%) !important;
+    border: 1px solid rgba(69, 255, 202, 0.14) !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.trainer-roster-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(69, 255, 202, 0.12);
+}
+
+.trainer-roster-card__img-wrap {
+    position: relative;
+    height: 160px;
+    background: linear-gradient(180deg, rgba(69, 255, 202, 0.08) 0%, #0a0a0a 100%);
+}
+
+.trainer-roster-card__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.trainer-roster-card__placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: rgba(69, 255, 202, 0.25);
+}
+
+.trainer-roster-card__accent {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--main-color), transparent);
+}
+
+/* Super Admin — membership plan cards */
+.plan-roster-card {
+    background: linear-gradient(145deg, var(--card-bg) 0%, #0d0d0d 100%) !important;
+    border: 1px solid rgba(69, 255, 202, 0.14) !important;
+    border-radius: 14px !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plan-roster-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+}
+
+.plan-roster-card__top {
+    position: relative;
+    min-height: 4.5rem;
+    padding: 1.25rem 1.25rem 1rem;
+    background: rgba(69, 255, 202, 0.07);
+    border-bottom: 1px solid rgba(69, 255, 202, 0.12);
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+}
+
+.plan-roster-card__price {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    letter-spacing: 1px;
+    color: var(--main-color);
+    line-height: 1;
+}
+
+.plan-roster-card__period {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: rgba(255, 255, 255, 0.45);
+    font-weight: 600;
+}
+
+body.panel-app .form-check-input {
+    background-color: #1a1a1a;
+    border-color: rgba(69, 255, 202, 0.35);
+}
+
+body.panel-app .form-check-input:checked {
+    background-color: var(--main-color);
+    border-color: var(--main-color);
+}

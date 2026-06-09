@@ -1,0 +1,2 @@
+ALTER TABLE members
+  ADD COLUMN cnic VARCHAR(20) NOT NULL AFTER email;

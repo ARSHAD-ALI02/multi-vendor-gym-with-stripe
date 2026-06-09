@@ -1,0 +1,27 @@
+# Local secrets — never commit
+gym_project/config.local.php
+
+# User uploads
+gym_project/uploads/gyms/*
+gym_project/uploads/trainers/*
+gym_project/uploads/members/*
+!gym_project/uploads/.htaccess
+!gym_project/uploads/gyms/.gitkeep
+!gym_project/uploads/trainers/.gitkeep
+!gym_project/uploads/members/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs & temp
+*.log
+*.tmp
+
+# WAMP / local env
+.env
+.env.local
